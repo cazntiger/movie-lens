@@ -1,0 +1,675 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={movieLens},
+  pdfauthor={Ford Lee},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{movieLens}
+\author{Ford Lee}
+\date{2024-09-22}
+
+\begin{document}
+\maketitle
+
+\subsection{R Markdown}\label{r-markdown}
+
+\section{Create edx and final\_holdout\_test
+sets}\label{create-edx-and-final_holdout_test-sets}
+
+\section{Note: this process could take a couple of
+minutes}\label{note-this-process-could-take-a-couple-of-minutes}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{require}\NormalTok{(tidyverse)) }\FunctionTok{install.packages}\NormalTok{(}\StringTok{"tidyverse"}\NormalTok{, }\AttributeTok{repos =} \StringTok{"http://cran.us.r{-}project.org"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: tidyverse
+\end{verbatim}
+
+\begin{verbatim}
+## -- Attaching packages --------------------------------------- tidyverse 1.3.2 --
+## v ggplot2 3.3.6     v purrr   0.3.4
+## v tibble  3.1.8     v dplyr   1.0.9
+## v tidyr   1.2.0     v stringr 1.4.0
+## v readr   2.1.2     v forcats 0.5.1
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{require}\NormalTok{(caret)) }\FunctionTok{install.packages}\NormalTok{(}\StringTok{"caret"}\NormalTok{, }\AttributeTok{repos =} \StringTok{"http://cran.us.r{-}project.org"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: caret
+## Loading required package: lattice
+## 
+## Attaching package: 'caret'
+## 
+## The following object is masked from 'package:purrr':
+## 
+##     lift
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(caret)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{MovieLens 10M dataset:}\label{movielens-10m-dataset}
+
+\section{\texorpdfstring{\url{https://grouplens.org/datasets/movielens/10m/}}{https://grouplens.org/datasets/movielens/10m/}}\label{httpsgrouplens.orgdatasetsmovielens10m}
+
+\section{\texorpdfstring{\url{http://files.grouplens.org/datasets/movielens/ml-10m.zip}}{http://files.grouplens.org/datasets/movielens/ml-10m.zip}}\label{httpfiles.grouplens.orgdatasetsmovielensml-10m.zip}
+
+\subsection{Set up ratings}\label{set-up-ratings}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ratings }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{str\_split}\NormalTok{(}\FunctionTok{read\_lines}\NormalTok{(ratings\_file), }\FunctionTok{fixed}\NormalTok{(}\StringTok{"::"}\NormalTok{), }\AttributeTok{simplify =} \ConstantTok{TRUE}\NormalTok{),}
+                         \AttributeTok{stringsAsFactors =} \ConstantTok{FALSE}\NormalTok{)}
+
+\FunctionTok{colnames}\NormalTok{(ratings) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"userId"}\NormalTok{, }\StringTok{"movieId"}\NormalTok{, }\StringTok{"rating"}\NormalTok{, }\StringTok{"timestamp"}\NormalTok{)}
+
+\NormalTok{ratings }\OtherTok{\textless{}{-}}\NormalTok{ ratings }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{userId =} \FunctionTok{as.integer}\NormalTok{(userId),}
+         \AttributeTok{movieId =} \FunctionTok{as.integer}\NormalTok{(movieId),}
+         \AttributeTok{rating =} \FunctionTok{as.numeric}\NormalTok{(rating),}
+         \AttributeTok{timestamp =} \FunctionTok{as.integer}\NormalTok{(timestamp))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Set up movies}\label{set-up-movies}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{movies }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{str\_split}\NormalTok{(}\FunctionTok{read\_lines}\NormalTok{(movies\_file), }\FunctionTok{fixed}\NormalTok{(}\StringTok{"::"}\NormalTok{), }\AttributeTok{simplify =} \ConstantTok{TRUE}\NormalTok{),}
+                        \AttributeTok{stringsAsFactors =} \ConstantTok{FALSE}\NormalTok{)}
+\FunctionTok{colnames}\NormalTok{(movies) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"movieId"}\NormalTok{, }\StringTok{"title"}\NormalTok{, }\StringTok{"genres"}\NormalTok{)}
+\NormalTok{movies }\OtherTok{\textless{}{-}}\NormalTok{ movies }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{movieId =} \FunctionTok{as.integer}\NormalTok{(movieId))}
+
+\NormalTok{movielens }\OtherTok{\textless{}{-}} \FunctionTok{left\_join}\NormalTok{(ratings, movies, }\AttributeTok{by =} \StringTok{"movieId"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Final Steps}\label{final-steps}
+
+\section{Final hold-out test set will be 10\% of MovieLens
+data}\label{final-hold-out-test-set-will-be-10-of-movielens-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{1}\NormalTok{, }\AttributeTok{sample.kind=}\StringTok{"Rounding"}\NormalTok{) }\CommentTok{\# if using R 3.6 or later}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in set.seed(1, sample.kind = "Rounding"): non-uniform 'Rounding' sampler
+## used
+\end{verbatim}
+
+\section{set.seed(1) \# if using R 3.5 or
+earlier}\label{set.seed1-if-using-r-3.5-or-earlier}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{test\_index }\OtherTok{\textless{}{-}} \FunctionTok{createDataPartition}\NormalTok{(}\AttributeTok{y =}\NormalTok{ movielens}\SpecialCharTok{$}\NormalTok{rating, }\AttributeTok{times =} \DecValTok{1}\NormalTok{, }\AttributeTok{p =} \FloatTok{0.1}\NormalTok{, }\AttributeTok{list =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{edx }\OtherTok{\textless{}{-}}\NormalTok{ movielens[}\SpecialCharTok{{-}}\NormalTok{test\_index,]}
+\NormalTok{temp }\OtherTok{\textless{}{-}}\NormalTok{ movielens[test\_index,]}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Make sure userId and movieId in final hold-out test set are
+also in edx
+set}\label{make-sure-userid-and-movieid-in-final-hold-out-test-set-are-also-in-edx-set}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{final\_holdout\_test }\OtherTok{\textless{}{-}}\NormalTok{ temp }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{semi\_join}\NormalTok{(edx, }\AttributeTok{by =} \StringTok{"movieId"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{semi\_join}\NormalTok{(edx, }\AttributeTok{by =} \StringTok{"userId"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Add rows removed from final hold-out test set back into edx
+set}\label{add-rows-removed-from-final-hold-out-test-set-back-into-edx-set}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{removed }\OtherTok{\textless{}{-}} \FunctionTok{anti\_join}\NormalTok{(temp, final\_holdout\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Joining, by = c("userId", "movieId", "rating", "timestamp", "title", "genres")
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\OtherTok{\textless{}{-}} \FunctionTok{rbind}\NormalTok{(edx, removed)}
+
+\FunctionTok{rm}\NormalTok{(dl, ratings, movies, test\_index, temp, movielens, removed)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Q1. Number of rows and columns in edx
+dataset}\label{q1.-number-of-rows-and-columns-in-edx-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{nrows }\OtherTok{\textless{}{-}} \FunctionTok{nrow}\NormalTok{(edx)}
+\NormalTok{ncols }\OtherTok{\textless{}{-}} \FunctionTok{ncol}\NormalTok{(edx)}
+
+\FunctionTok{print}\NormalTok{(nrows)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 9000055
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(ncols)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 6
+\end{verbatim}
+
+\section{Q2. How many zeros were given as ratings in the edx dataset?
+How many threes were given as ratings in the edx
+dataset?}\label{q2.-how-many-zeros-were-given-as-ratings-in-the-edx-dataset-how-many-threes-were-given-as-ratings-in-the-edx-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{zerothrees }\OtherTok{\textless{}{-}}\NormalTok{ edx }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(rating) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(rating }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{3}\NormalTok{))}
+
+\FunctionTok{head}\NormalTok{(zerothrees)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 6
+## # Groups:   rating [1]
+##   userId movieId rating timestamp title                                genres   
+##    <int>   <int>  <dbl>     <int> <chr>                                <chr>    
+## 1      2     376      3 868245920 River Wild, The (1994)               Action|T~
+## 2      2     539      3 868246262 Sleepless in Seattle (1993)          Comedy|D~
+## 3      2     719      3 868246191 Multiplicity (1996)                  Comedy   
+## 4      2     733      3 868244562 Rock, The (1996)                     Action|A~
+## 5      2     736      3 868244698 Twister (1996)                       Action|A~
+## 6      2     780      3 868244698 Independence Day (a.k.a. ID4) (1996) Action|A~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{nzeroes }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(zerothrees}\SpecialCharTok{$}\NormalTok{rating }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+\NormalTok{nthrees }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(zerothrees}\SpecialCharTok{$}\NormalTok{rating }\SpecialCharTok{==} \DecValTok{3}\NormalTok{)}
+
+\FunctionTok{print}\NormalTok{(nzeroes)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(nthrees)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2121240
+\end{verbatim}
+
+\section{Q3. How many different movies are in the edx
+dataset?}\label{q3.-how-many-different-movies-are-in-the-edx-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(movieId) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{summarize}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 1
+##       n
+##   <int>
+## 1 10677
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{n\_distinct}\NormalTok{(edx}\SpecialCharTok{$}\NormalTok{movieId)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 10677
+\end{verbatim}
+
+\section{Q4. How many different users in the edx
+dataset?}\label{q4.-how-many-different-users-in-the-edx-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(userId) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{summarize}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 1
+##       n
+##   <int>
+## 1 69878
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{n\_distinct}\NormalTok{(edx}\SpecialCharTok{$}\NormalTok{userId)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 69878
+\end{verbatim}
+
+\section{Q5. How many movie ratings are in each of the following genres
+in the edx
+dataset?}\label{q5.-how-many-movie-ratings-are-in-each-of-the-following-genres-in-the-edx-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genres }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Drama\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}Comedy\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}Thriller\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}Romance\textquotesingle{}}\NormalTok{)}
+
+\FunctionTok{sapply}\NormalTok{(genres, }\ControlFlowTok{function}\NormalTok{(g) \{}
+  \FunctionTok{sum}\NormalTok{(}\FunctionTok{str\_detect}\NormalTok{(edx}\SpecialCharTok{$}\NormalTok{genres, g))}
+\NormalTok{\})}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Drama   Comedy Thriller  Romance 
+##  3910127  3540930  2325899  1712100
+\end{verbatim}
+
+\section{Q6. Which movie has the greatest number of
+ratings?}\label{q6.-which-movie-has-the-greatest-number-of-ratings}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{popmovies }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Forrest Gump\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Jurassic Park\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Pulp Fiction\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Shawshank Redemption, The\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Speed 2: Cruise Control\textquotesingle{}}\NormalTok{)}
+
+\FunctionTok{sapply}\NormalTok{(popmovies, }\ControlFlowTok{function}\NormalTok{(m) \{}
+  \FunctionTok{sum}\NormalTok{(}\FunctionTok{str\_detect}\NormalTok{(edx}\SpecialCharTok{$}\NormalTok{title, m))}
+\NormalTok{\})}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##              Forrest Gump             Jurassic Park              Pulp Fiction 
+##                     31079                     39649                     31362 
+## Shawshank Redemption, The   Speed 2: Cruise Control 
+##                     28015                      2566
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(movieId, title) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{summarize}\NormalTok{(}\AttributeTok{count =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(count))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has grouped output by 'movieId'. You can override using the
+## `.groups` argument.
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 10,677 x 3
+## # Groups:   movieId [10,677]
+##    movieId title                                                        count
+##      <int> <chr>                                                        <int>
+##  1     296 Pulp Fiction (1994)                                          31362
+##  2     356 Forrest Gump (1994)                                          31079
+##  3     593 Silence of the Lambs, The (1991)                             30382
+##  4     480 Jurassic Park (1993)                                         29360
+##  5     318 Shawshank Redemption, The (1994)                             28015
+##  6     110 Braveheart (1995)                                            26212
+##  7     457 Fugitive, The (1993)                                         25998
+##  8     589 Terminator 2: Judgment Day (1991)                            25984
+##  9     260 Star Wars: Episode IV - A New Hope (a.k.a. Star Wars) (1977) 25672
+## 10     150 Apollo 13 (1995)                                             24284
+## # ... with 10,667 more rows
+## # i Use `print(n = ...)` to see more rows
+\end{verbatim}
+
+\section{Q7. What are the five most given ratings in order from most to
+least?}\label{q7.-what-are-the-five-most-given-ratings-in-order-from-most-to-least}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(rating) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{summarize}\NormalTok{(}\AttributeTok{count =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{top\_n}\NormalTok{(}\DecValTok{5}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(count))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Selecting by count
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 5 x 2
+##   rating   count
+##    <dbl>   <int>
+## 1    4   2588430
+## 2    3   2121240
+## 3    5   1390114
+## 4    3.5  791624
+## 5    2    711422
+\end{verbatim}
+
+\section{Q8. True or False: In general, half star ratings are less
+common than whole star ratings (e.g., there are fewer ratings of 3.5
+than there are ratings of 3 or 4,
+etc.).}\label{q8.-true-or-false-in-general-half-star-ratings-are-less-common-than-whole-star-ratings-e.g.-there-are-fewer-ratings-of-3.5-than-there-are-ratings-of-3-or-4-etc..}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(rating) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{summarize}\NormalTok{(}\AttributeTok{count =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(rating))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 10 x 2
+##    rating   count
+##     <dbl>   <int>
+##  1    5   1390114
+##  2    4.5  526736
+##  3    4   2588430
+##  4    3.5  791624
+##  5    3   2121240
+##  6    2.5  333010
+##  7    2    711422
+##  8    1.5  106426
+##  9    1    345679
+## 10    0.5   85374
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{edx }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{group\_by}\NormalTok{(rating) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{summarize}\NormalTok{(}\AttributeTok{count =} \FunctionTok{n}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ rating, }\AttributeTok{y =}\NormalTok{ count)) }\SpecialCharTok{+}
+    \FunctionTok{geom\_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{edx-capstone-movieLens_files/figure-latex/unnamed-chunk-15-1.pdf}
+
+\section{Your response}\label{your-response}
+
+Instructions: Enter your response to the prompt. Your work will save
+automatically and you can return to complete your response at any time
+before the due date. After you submit your response, you cannot edit it.
+
+Create a response to the prompt below Your submission for this project
+is three files:
+
+Your report in Rmd format Your report in PDF format (knit from your Rmd
+file) A script in R format that generates your predicted movie ratings
+and RMSE score (should contain all code and comments for your project)
+You may upload the three files directly to the edX platform or submit a
+GitHub link in the text response box below.
+
+To upload and submit your files press the ``Choose Files'' button,
+select three files at once (using the control key on a Windows machine
+or command key on a Mac) and press ``Choose,'' type a description for
+each (PDF, Rmd, R), and then press the ``Upload files'' button. If
+uploading files, we recommend also providing a link to a GitHub
+repository containing the three files above in case there is a problem
+with the upload process.
+
+Note that when downloading files for peer assessments, R and Rmd files
+will be downloaded as txt files by default.
+
+\section{MovieLens Grading Rubric}\label{movielens-grading-rubric}
+
+The following is the grading rubric your peers will be using to evaluate
+your project. There are also opportunities for your peers to provide
+written feedback as well (required for some categories and optional for
+others). You are encouraged to give thoughtful, specific written
+feedback to your peers whenever possible (i.e., more than just ``good
+job'' or ``not enough detail'').
+
+Note that to receive full marks on this project, you may not simply copy
+code from other courses in the course series and be done with your
+analysis. Your work on this project needs to build on code that is
+already provided.
+
+After you submit your project, please check immediately after submitting
+to make sure that all files were correctly uploaded. Occasionally, there
+are file upload failures, and it's easiest to fix if these are caught
+early.
+
+\subsection{Files (10 points possible)}\label{files-10-points-possible}
+
+The appropriate files are submitted in the correct formats: a report in
+both PDF and Rmd format and an R script in R format.
+
+0 points: No files provided AND/OR the files provided appear to violate
+the edX Honor Code. 3 points: Multiple requested files are missing
+and/or not in the correct formats. 5 points: One file is missing and/or
+not in the correct format. 10 points: All 3 files were submitted in the
+requested formats.
+
+\subsection{Report (40 points
+possible)}\label{report-40-points-possible}
+
+The report documents the analysis and presents the findings, along with
+supporting statistics and figures. The report must be written in English
+and uploaded. The report should be written assuming that the reader is
+not familiar with the project or the data. The report must include the
+RMSE generated. The report must include at least the following sections:
+
+an introduction/overview/executive summary section that describes the
+dataset and summarizes the goal of the project and key steps that were
+performed
+
+a methods/analysis section that explains the process and techniques
+used, including data cleaning, data exploration and visualization,
+insights gained, and your modeling approach
+
+a results section that presents the modeling results and discusses the
+model performance
+
+a conclusion section that gives a brief summary of the report, its
+limitations and future work
+
+0 points: The report is either not uploaded or contains very minimal
+information AND/OR the report is not written in English AND/OR the
+report appears to violate the edX Honor Code. 10 points: Multiple
+required sections of the report are missing. 15 points: The
+methods/analysis or the results section of the report is missing or
+missing significant supporting details. Other sections of the report are
+present. 20 points: The introduction/overview or the conclusion section
+of the report is missing, not well-presented or not consistent with the
+content. 20 points: The report includes all required sections, but the
+report is significantly difficult to follow or missing supporting detail
+in multiple sections. 25 points: The report includes all required
+sections, but the report is difficult to follow or missing supporting
+detail in one section. 25 points: The report is otherwise well-written,
+but is based on code that simply copies from previous code in the course
+series without further developing it. 30 points: The report includes all
+required sections and is well-drafted and easy to follow, but with minor
+flaws in multiple sections. 35 points: The report includes all required
+sections and is easy to follow, but with minor flaws in one section. 40
+points: The report includes all required sections, is easy to follow
+with good supporting detail throughout, and is insightful and
+innovative.
+
+\subsection{Code (25 points)}\label{code-25-points}
+
+The code in the R script should should be well-commented and easy to
+follow. The code provided in the R script should contain all of the code
+and comments for your project. You are not required to run the code
+provided (although you may if you wish), but you should visually inspect
+it.
+
+0 points: No code provided AND/OR the code appears to violate the edX
+Honor Code. 10 points: Code appears that it would not run/is very
+difficult to follow or interpret AND/OR is not consistent with the
+report. 15 points: Code appears that it would run without throwing
+errors, can be followed, is at least mostly consistent with the report,
+but has no comments or explanation. 15 points: Code is simply a copy of
+code provided in previous courses in the series without expanding on it,
+but is otherwise well-commented. 20 points: Code appears that it would
+run without throwing errors, can be followed, is largely consistent with
+the report, but without sufficient comments or explanations. 25 points:
+Code is easy to follow, is consistent with the report, and is
+well-commented.
+
+\subsection{RMSE (25 points)}\label{rmse-25-points}
+
+Provide the appropriate score given the reported RMSE. Please be sure
+not to use the final\_holdout\_test set for training or regularization -
+you should create an additional partition of training and test sets from
+the provided edx dataset to experiment with multiple parameters and/or
+use cross-validation.
+
+0 points: No RMSE reported AND/OR code used to generate the RMSE appears
+to violate the edX Honor Code. 5 points: RMSE \textgreater= 0.90000
+AND/OR the reported RMSE is the result of overtraining or data leakage
+(the final hold-out test set ratings used for anything except reporting
+the final RMSE value) AND/OR the reported RMSE is the result of simply
+copying and running code provided in previous courses in the series. 10
+points: 0.86550 \textless= RMSE \textless= 0.89999 15 points: 0.86500
+\textless= RMSE \textless= 0.86549 20 points: 0.86490 \textless= RMSE
+\textless= 0.86499 25 points: RMSE \textless{} 0.86490
+
+Have a question about the MovieLens project? Need some feedback on the
+best approach to take or some troubleshooting for a snippet of your
+code? You can ask your questions here!
+
+You are encouraged to discuss general approaches to the MovieLens
+project. It is okay to post small snippets of code if you're having
+trouble getting a particular piece of code to run. However, you may not
+post your entire R script for the project.
+
+\end{document}
