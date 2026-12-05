@@ -2,6 +2,7 @@
 title: "edx-capstone"
 author: "Ford Lee"
 date: "2023-11-27"
+updated: "2026-12-05"
 output: html_document
 ---
 
@@ -112,6 +113,10 @@ ncols <- ncol(edx)
 
 print(nrows)
 print(ncols)
+
+## edX Answer
+
+# dim(edx)
 ```
 
 # Q2. How many zeros were given as ratings in the edx dataset? How many threes were given as ratings in the edx dataset?
@@ -125,6 +130,10 @@ nthrees <- sum(zerothrees$rating == 3)
 
 print(nzeroes)
 print(nthrees)
+
+## edX Answer
+
+# edx %>% filter(rating == 3) %>% tally()
 ```
 
 # Q3. How many different movies are in the edx dataset?
@@ -132,6 +141,10 @@ print(nthrees)
 edx %>% group_by(movieId) %>% summarize() %>% count()
 
 n_distinct(edx$movieId)
+
+## edX Answer
+
+# n_distinct(edx$movieId)
 ```
 
 # Q4. How many different users in the edx dataset?
@@ -139,6 +152,10 @@ n_distinct(edx$movieId)
 edx %>% group_by(userId) %>% summarize() %>% count()
 
 n_distinct(edx$userId)
+
+## edX Answer
+
+# n_distinct(edx$userId)
 ```
 
 # Q5. How many movie ratings are in each of the following genres in the edx dataset?
@@ -149,6 +166,19 @@ sapply(genres, function(g) {
   sum(str_detect(edx$genres, g))
 })
 
+## edX Answer
+
+# # str_detect
+# genres = c("Drama", "Comedy", "Thriller", "Romance")
+# sapply(genres, function(g) {
+#     sum(str_detect(edx$genres, g))
+# })
+#           
+# # separate_rows, much slower!
+# edx %>% separate_rows(genres, sep = "\\|") %>%
+#     group_by(genres) %>%
+#     summarize(count = n()) %>%
+#     arrange(desc(count))
 ```
 # Q6. Which movie has the greatest number of ratings?
 ```{r}
@@ -161,11 +191,22 @@ sapply(popmovies, function(m) {
 edx %>% group_by(movieId, title) %>%
 	summarize(count = n()) %>%
 	arrange(desc(count))
+
+## edX Answer
+
+# edx %>% group_by(movieId, title) %>%
+# 	summarize(count = n()) %>%
+# 	arrange(desc(count))
 ```
 
 # Q7. What are the five most given ratings in order from most to least?
 ```{r}
 edx %>% group_by(rating) %>% summarize(count = n()) %>% top_n(5) %>% arrange(desc(count))
+
+## edX Answer
+
+#   edx %>% group_by(rating) %>% summarize(count = n()) %>% top_n(5) %>%
+# 	arrange(desc(count))
 ```
 
 # Q8. True or False: In general, half star ratings are less common than whole star ratings (e.g., there are fewer ratings of 3.5 than there are ratings of 3 or 4, etc.).
@@ -177,6 +218,14 @@ edx %>%
 	summarize(count = n()) %>%
 	ggplot(aes(x = rating, y = count)) +
 	geom_line()
+
+## edX Answer
+
+#   edx %>%
+# 	group_by(rating) %>%
+# 	summarize(count = n()) %>%
+# 	ggplot(aes(x = rating, y = count)) +
+# 	geom_line()
 ```
 
 
